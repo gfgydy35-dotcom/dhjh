@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ВидеоDedas · ТВОИ КНОПКИ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0e;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 12px 8px;
+        }
+
+        /* главный контейнер — на всю ширину */
+        .videodedas-container {
+            max-width: 100%;
+            width: 100%;
+            background: #0f0f14;
+            border-radius: 28px 28px 24px 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            padding: 16px 12px 24px 12px;
+            border: 1px solid #2c2c3a;
+        }
+
+        /* шапка как в приложении */
+        .brand-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2a2a35;
+            flex-wrap: wrap;
+        }
+
+        .brand-logo {
+            background: linear-gradient(145deg, #f7c51e, #f99f1e);
+            color: #0c0c10;
+            width: 46px;
+            height: 46px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 800;
+            box-shadow: 0 6px 0 #b25f00;
+        }
+
+        .brand-text {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(130deg, #f8e35c, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-sub {
+            color: #aaaac0;
+            font-size: 1rem;
+            background: #1e1e28;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-left: auto;
+        }
+
+        /* ВИДЕО СЕТКА - вертикальная лента */
+        .video-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* карточка видео — с большими кнопками */
+        .video-card {
+            background: #16161f;
+            border-radius: 24px;
+            padding: 16px 12px 16px 12px;
+            box-shadow: 0 8px 16px #0000004d, 0 0 0 1px #3f3f52 inset;
+        }
+
+        .video-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .v-index {
+            background: #2a2a38;
+            color: #fdbf2d;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: 1px solid #f6b83e;
+        }
+
+        .video-tag {
+            color: #ddd;
+            font-weight: 500;
+            background: #262632;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            border-left: 4px solid #ffb74d;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 60%;
+        }
+
+        /* плеер — адаптивный */
+        .vk-player {
+            background: #000;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid #3f3f57;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        iframe {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 640 / 360;
+            display: block;
+            background: #000;
+            border: none;
+        }
+
+        /* ========== ТУТ ТВОИ НОВЫЕ КНОПКИ ========== */
+        .video-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* большая удобная кнопка на телефоне */
+        .fullscreen-btn {
+            background: #2c2c3c;
+            border: 1px solid #fdbf2d;
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #ffd966;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex: 1 1 auto;
+            min-width: 140px;
+            box-shadow: 0 4px 0 #0f0f12;
+            transition: all 0.1s ease;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .fullscreen-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #0f0f12;
+            background: #3d3d55;
+        }
+
+        /* кнопка поделиться (тоже большая) */
+        .share-btn {
+            background: #1e1e2c;
+            border: 1px solid #6b6b8b;
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #ccc;
+            font-weight: 600;
+            font-size: 1.0rem;
+            flex: 1 1 auto;
+            min-width: 120px;
+            box-shadow: 0 4px 0 #0a0a0c;
+            cursor: pointer;
+            transition: 0.1s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .share-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #0a0a0c;
+            background: #2a2a3a;
+        }
+
+        /* иконки внутри кнопок */
+        .btn-icon {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        /* информация по видео */
+        .video-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding: 8px 6px 0 6px;
+            border-top: 1px solid #292936;
+            color: #7a7a9a;
+            font-size: 0.8rem;
+        }
+
+        .hash-badge {
+            background: #20202b;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-family: monospace;
+        }
+
+        /* объяснение */
+        .credits {
+            margin-top: 30px;
+            color: #5f5f7a;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px dashed #33333f;
+            padding-top: 18px;
+        }
+
+        /* подсказка про кнопки */
+        .reminder {
+            background: #23232e;
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: #ffdb8b;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* чтобы на совсем маленьких экранах кнопки не разрывались */
+        @media (max-width: 420px) {
+            .fullscreen-btn, .share-btn {
+                padding: 10px 12px;
+                font-size: 0.95rem;
+                min-width: 120px;
+            }
+            .btn-icon {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="videodedas-container">
+        <!-- логотип -->
+        <div class="brand-bar">
+            <div class="brand-logo">Vᴅ</div>
+            <div class="brand-text">ВидеоDedas</div>
+            <div class="brand-sub">📱 тап-версия</div>
+        </div>
+
+        <!-- важный текст про кнопки -->
+        <div class="reminder">
+            👇 под каждым видео есть БОЛЬШИЕ КНОПКИ 👇
+        </div>
+
+        <div class="video-grid">
+
+            <!-- ВИДЕО 1 -->
+            <div class="video-card">
+                <div class="video-header">
+                    <span class="v-index">1</span>
+                    <span class="video-tag">oid=-226791969</span>
+                </div>
+                <div class="vk-player">
+                    <iframe src="https://vk.com/video_ext.php?oid=-226791969&id=456239246&hash=6f65d0ad3dbd37ca" width="640" height="360" frameborder="0" allowfullscreen="1" style="background-color: #000" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                </div>
+                
+                <!-- ⬇️ ⬇️ А ТЕПЕРЬ КНОПКИ ЕСТЬ ⬇️ ⬇️ -->
+                <div class="video-actions">
+                    <button class="fullscreen-btn" onclick="openFullscreen(this)">
+                        <span class="btn-icon">⛶</span> НА ВЕСЬ ЭКРАН
+                    </button>
+                    <button class="share-btn" onclick="shareVideo('https://vk.com/video_ext.php?oid=-226791969&id=456239246')">
+                        <span class="btn-icon">📤</span> ПОДЕЛИТЬСЯ
+                    </button>
+                </div>
+
+                <div class="video-footer">
+                    <span class="hash-badge">#456239246</span>
+                    <span>🎬 fullscreen ready</span>
+                </div>
+            </div>
+
+            <!-- ВИДЕО 2 -->
+            <div class="video-card">
+                <div class="video-header">
+                    <span class="v-index">2</span>
+                    <span class="video-tag">oid=-216668117</span>
+                </div>
+                <div class="vk-player">
+                    <iframe src="https://vk.com/video_ext.php?oid=-216668117&id=456300855&hash=b149c87c0ed18a7c" width="640" height="360" frameborder="0" allowfullscreen="1" style="background-color: #000" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                </div>
+
+                <div class="video-actions">
+                    <button class="fullscreen-btn" onclick="openFullscreen(this)">
+                        <span class="btn-icon">⛶</span> ВО ВЕСЬ ЭКРАН
+                    </button>
+                    <button class="share-btn" onclick="shareVideo('https://vk.com/video_ext.php?oid=-216668117&id=456300855')">
+                        <span class="btn-icon">📤</span> ПОДЕЛИТЬСЯ
+                    </button>
+                </div>
+                <div class="video-footer">
+                    <span class="hash-badge">#456300855</span>
+                    <span>🎬 fullscreen</span>
+                </div>
+            </div>
+
+            <!-- ВИДЕО 3 -->
+            <div class="video-card">
+                <div class="video-header">
+                    <span class="v-index">3</span>
+                    <span class="video-tag">oid=-224097304</span>
+                </div>
+                <div class="vk-player">
+                    <iframe src="https://vk.com/video_ext.php?oid=-224097304&id=456265575&hash=a35b983df9b7383f" width="640" height="360" frameborder="0" allowfullscreen="1" style="background-color: #000" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                </div>
+
+                <div class="video-actions">
+                    <button class="fullscreen-btn" onclick="openFullscreen(this)">
+                        <span class="btn-icon">⛶</span> НА ВЕСЬ ЭКРАН
+                    </button>
+                    <button class="share-btn" onclick="shareVideo('https://vk.com/video_ext.php?oid=-224097304&id=456265575')">
+                        <span class="btn-icon">📤</span> ПОДЕЛИТЬСЯ
+                    </button>
+                </div>
+                <div class="video-footer">
+                    <span class="hash-badge">#456265575</span>
+                    <span>🎬 fullscreen</span>
+                </div>
+            </div>
+
+            <!-- ВИДЕО 4 -->
+            <div class="video-card">
+                <div class="video-header">
+                    <span class="v-index">4</span>
+                    <span class="video-tag">oid=-232855745</span>
+                </div>
+                <div class="vk-player">
+                    <iframe src="https://vk.com/video_ext.php?oid=-232855745&id=456239038&hash=911511f83e4fe5b5" width="640" height="360" frameborder="0" allowfullscreen="1" style="background-color: #000" allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                </div>
+
+                <div class="video-actions">
+                    <button class="fullscreen-btn" onclick="openFullscreen(this)">
+                        <span class="btn-icon">⛶</span> ПОЛНЫЙ ЭКРАН
+                    </button>
+                    <button class="share-btn" onclick="shareVideo('https://vk.com/video_ext.php?oid=-232855745&id=456239038')">
+                        <span class="btn-icon">📤</span> ПОДЕЛИТЬСЯ
+                    </button>
+                </div>
+                <div class="video-footer">
+                    <span class="hash-badge">#456239038</span>
+                    <span>🎬 финал</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- объясняловка -->
+        <div class="credits">
+            <span style="color:#f9c74f;">❖ ВИДЕОDEDAS с кнопками ❖</span><br>
+            • кнопки специально большие для телефона •<br>
+            • нажми «НА ВЕСЬ ЭКРАН» — видео раскроется •<br>
+            • «ПОДЕЛИТЬСЯ» скопирует ссылку •<br>
+            ⬇️ если не работает — обнови страницу ⬇️
+        </div>
+    </div>
+
+    <!-- СКРИПТ: функции для кнопок на телефоне -->
+    <script>
+        // функция для полноэкранного режима (ищет iframe в той же карточке)
+        function openFullscreen(button) {
+            // находим родительскую карточку .video-card
+            const card = button.closest('.video-card');
+            if (!card) return;
+
+            // внутри карточки ищем iframe
+            const iframe = card.querySelector('iframe');
+            if (!iframe) return;
+
+            // пытаемся открыть полноэкранный режим для iframe
+            if (iframe.requestFullscreen) {
+                iframe.requestFullscreen();
+            } else if (iframe.webkitRequestFullscreen) { /* Safari */
+                iframe.webkitRequestFullscreen();
+            } else if (iframe.msRequestFullscreen) { /* IE/Edge */
+                iframe.msRequestFullscreen();
+            } else {
+                // fallback: если нативный fullscreen не работает, пробуем через алерт
+                alert('Нажми на иконку ⛶ в самом плеере (угол видео)');
+            }
+        }
+
+        // функция поделиться: копирует ссылку в буфер
+        function shareVideo(url) {
+            // пробуем использовать современный Web Share API (на телефонах часто есть)
+            if (navigator.share) {
+                navigator.share({
+                    title: 'ВидеоDedas',
+                    text: 'Смотри видео с ВидеоDedas',
+                    url: url,
+                }).catch(() => {
+                    // если отмена или ошибка — копируем в буфер
+                    fallbackCopy(url);
+                });
+            } else {
+                // если Web Share недоступен
+                fallbackCopy(url);
+            }
+        }
+
+        function fallbackCopy(text) {
+            // временное поле
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            alert('Ссылка скопирована в буфер: \n' + text);
+        }
+    </script>
+</body>
+</html>
